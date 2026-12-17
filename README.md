@@ -142,6 +142,7 @@ A tabela `despesas` tem uma restrição que garante que toda despesa individual 
 - Cada tela **recarrega os dados do SQLite ao voltar para o estado `RESUMED`** — por exemplo, ao retornar ao app ou ao navegar de volta para uma tela.
 - Os **ViewModels preservam o estado** em mudanças de configuração, como a rotação da tela, sem perder o que estava sendo digitado.
 - O estado é coletado com `collectAsStateWithLifecycle`, que pausa a coleta quando o app sai de cena.
+- Todo esse comportamento é verificado por `MainActivityCicloDeVidaTest`, que controla a Activity com `ActivityScenario` (criar, recriar, mandar para segundo plano, retomar e destruir).
 
 ## Como executar
 
@@ -175,7 +176,7 @@ O APK gerado fica em `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Testes
 
-O projeto tem **39 testes automatizados**:
+O projeto tem **45 testes automatizados**:
 
 | Tipo | Classe | Qtd. | O que verifica |
 |---|---|:---:|---|
@@ -184,6 +185,7 @@ O projeto tem **39 testes automatizados**:
 | Unitário | `IniciaisTest` | 4 | Iniciais exibidas nos avatares. |
 | Instrumentado | `RateioRepositoryTest` | 14 | Gravação e leitura no SQLite: duas tabelas de pessoas, sugestões, despesas, validações e persistência ao reabrir o banco. |
 | Instrumentado | `RateioAppTest` | 10 | Fluxos completos de interface, incluindo o exemplo do enunciado, validações, remoção, novo rateio e recarga ao voltar à tela. |
+| Instrumentado | `MainActivityCicloDeVidaTest` | 6 | Ciclo de vida da `MainActivity` real: sequência de callbacks, recriação (rotação) sem perder o que foi digitado, recarga ao voltar do segundo plano, dados preservados após destruir a Activity e botão voltar. |
 
 ```bash
 # Testes unitários (não precisam de dispositivo)
@@ -193,7 +195,7 @@ O projeto tem **39 testes automatizados**:
 ./gradlew connectedDebugAndroidTest
 ```
 
-Os testes instrumentados usam um banco **em memória**, então não interferem nos dados reais do aplicativo. Os relatórios ficam em `app/build/reports/`.
+`RateioRepositoryTest` e `RateioAppTest` usam um banco **em memória**. `MainActivityCicloDeVidaTest` abre o app de verdade, com o banco do próprio aplicativo, e limpa o rateio antes e depois de cada teste. Os relatórios ficam em `app/build/reports/`.
 
 ## Estrutura do projeto
 
@@ -218,7 +220,7 @@ app/src/
 │       ├── despesa/                 # Lançamento de despesas
 │       └── rateio/                  # Resultado do rateio
 ├── test/                          # Testes unitários
-└── androidTest/                   # Testes instrumentados (SQLite e interface)
+└── androidTest/                   # Testes instrumentados (SQLite, interface e ciclo de vida)
 ```
 
 ## Autor
