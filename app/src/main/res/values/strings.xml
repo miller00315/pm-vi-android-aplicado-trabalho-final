@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">Rateio da Conta</string>
+    <string name="voltar">Voltar</string>
+
+    <string name="menu_subtitulo">Brindou junto? Divide justo.</string>
+    <string name="menu_cadastro">Cadastro de Pessoas</string>
+    <string name="menu_cadastro_descricao">Quem está na mesa hoje</string>
+    <string name="menu_despesas">Lançar Despesas</string>
+    <string name="menu_despesas_descricao">Rodadas, petiscos e drinks</string>
+    <string name="menu_rateio">Ratear Conta</string>
+    <string name="menu_rateio_descricao">Quanto cada um vai pagar</string>
+
+    <string name="cadastro_titulo">Quem está na mesa?</string>
+    <string name="cadastro_dica">Quem já veio em outra noite aparece como sugestão.</string>
+    <string name="cadastro_nome">Nome</string>
+    <string name="cadastro_botao">Cadastrar</string>
+    <string name="cadastro_lista_titulo">Pessoas no rateio</string>
+    <string name="cadastro_lista_vazia">Nenhuma pessoa cadastrada para este rateio.</string>
+    <string name="cadastro_sucesso">%1$s cadastrado(a) no rateio.</string>
+    <string name="cadastro_duplicado">%1$s já participa do rateio.</string>
+    <string name="cadastro_nome_vazio">Informe o nome.</string>
+
+    <string name="despesa_titulo">Nova rodada</string>
+    <string name="despesa_valor">Valor</string>
+    <string name="despesa_compartilhada">Despesa Compartilhada</string>
+    <string name="despesa_compartilhada_dica">Dividida entre todos da mesa</string>
+    <string name="despesa_quem_paga">Quem Paga</string>
+    <string name="despesa_botao">Adicionar Despesa</string>
+    <string name="despesa_lista_titulo">Despesas lançadas</string>
+    <string name="despesa_lista_vazia">Nenhuma despesa lançada.</string>
+    <string name="despesa_item_compartilhada">Compartilhada</string>
+    <string name="despesa_item_especifica">Só de %1$s</string>
+    <string name="despesa_remover">Remover</string>
+    <string name="despesa_sucesso">Despesa adicionada.</string>
+    <string name="despesa_valor_invalido">Informe um valor maior que zero.</string>
+    <string name="despesa_sem_pagante">Selecione quem paga a despesa.</string>
+    <string name="despesa_sem_pessoas">Cadastre as pessoas antes de lançar uma despesa específica.</string>
+
+    <string name="rateio_total_titulo">Total da noite</string>
+    <plurals name="rateio_pessoas">
+        <item quantity="one">%d pessoa na mesa</item>
+        <item quantity="other">%d pessoas na mesa</item>
+    </plurals>
+    <string name="rateio_lista_titulo">Quanto cada um paga</string>
+    <string name="rateio_vazio">Cadastre pessoas para ver o rateio.</string>
+    <string name="rateio_novo">Novo rateio</string>
+    <string name="rateio_novo_titulo">Iniciar novo rateio?</string>
+    <string name="rateio_novo_mensagem">As pessoas do rateio e as despesas atuais serão apagadas. Os nomes continuam disponíveis como sugestão no cadastro.</string>
+    <string name="confirmar">Confirmar</string>
+    <string name="cancelar">Cancelar</string>
+</resources>
