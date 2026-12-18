@@ -24,6 +24,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.miller.rateioconta.R
 import com.miller.rateioconta.data.RateioDatabaseHelper
 import com.miller.rateioconta.data.RateioRepository
+import com.miller.rateioconta.data.RateioRepositorySQLite
+import com.miller.rateioconta.domain.Moeda
 import com.miller.rateioconta.ui.theme.RateioContaTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -46,7 +48,7 @@ class RateioAppTest {
     @Before
     fun setUp() {
         helper = RateioDatabaseHelper(context, nome = null)
-        repository = RateioRepository(helper)
+        repository = RateioRepositorySQLite(helper)
         compose.setContent { RateioContaTheme { RateioApp(repository) } }
     }
 
@@ -72,14 +74,14 @@ class RateioAppTest {
         adicionarDespesa("45,00")
         adicionarDespesa("15")
         adicionarDespesa("10", pagante = "José Pereira")
-        esperarItem("R$ 10,00", "Só de José Pereira")
+        esperarItem(reais(1000), texto(R.string.despesa_item_especifica, "José Pereira"))
         voltar()
 
         abrir(TestTags.MENU_RATEIO)
-        esperarItem("Maria da Silva", "R$ 20,00")
-        esperarItem("José Pereira", "R$ 30,00")
-        esperarItem("Pedro Lima", "R$ 20,00")
-        compose.onNodeWithTag(TestTags.TOTAL_RATEIO).assertTextContains("R$ 70,00", substring = true)
+        esperarItem("Maria da Silva", reais(2000))
+        esperarItem("José Pereira", reais(3000))
+        esperarItem("Pedro Lima", reais(2000))
+        compose.onNodeWithTag(TestTags.TOTAL_RATEIO).assertTextContains(reais(7000), substring = true)
 
         assertEquals(3, repository.listarDespesas().size)
     }
@@ -151,7 +153,7 @@ class RateioAppTest {
     fun despesa_removerDaLista() {
         repository.adicionarDespesa(4500, compartilhada = true, pessoa = null)
         abrir(TestTags.MENU_DESPESAS)
-        esperarItem("R$ 45,00", texto(R.string.despesa_item_compartilhada))
+        esperarItem(reais(4500), texto(R.string.despesa_item_compartilhada))
 
         compose.onNodeWithContentDescription(texto(R.string.despesa_remover)).performClick()
 
@@ -164,11 +166,11 @@ class RateioAppTest {
         repository.cadastrarPessoa("Maria da Silva")
         repository.adicionarDespesa(3000, compartilhada = true, pessoa = null)
         abrir(TestTags.MENU_RATEIO)
-        esperarItem("Maria da Silva", "R$ 30,00")
+        esperarItem("Maria da Silva", reais(3000))
 
         compose.onNodeWithTag(TestTags.BOTAO_NOVO_RATEIO).performClick()
         compose.onNodeWithText(texto(R.string.cancelar)).performClick()
-        compose.onNode(item("Maria da Silva", "R$ 30,00")).assertExists()
+        compose.onNode(item("Maria da Silva", reais(3000))).assertExists()
 
         compose.onNodeWithTag(TestTags.BOTAO_NOVO_RATEIO).performClick()
         compose.onNodeWithText(texto(R.string.confirmar)).performClick()
@@ -187,7 +189,7 @@ class RateioAppTest {
         repository.cadastrarPessoa("Pedro Lima")
         abrir(TestTags.MENU_RATEIO)
 
-        esperarItem("Pedro Lima", "R$ 0,00")
+        esperarItem("Pedro Lima", reais(0))
     }
 
     private fun abrir(tagMenu: String) {
@@ -250,6 +252,10 @@ class RateioAppTest {
         compose.onAllNodesWithText(texto).fetchSemanticsNodes().isNotEmpty()
 
     private fun texto(id: Int, vararg args: Any): String = context.getString(id, *args)
+
+    /** Valor formatado como a tela mostra, no idioma e país em uso no aparelho. */
+    private fun reais(centavos: Long): String =
+        Moeda.formatar(centavos, context.resources.configuration.locales[0])
 
     private companion object {
         const val TIMEOUT = 5_000L

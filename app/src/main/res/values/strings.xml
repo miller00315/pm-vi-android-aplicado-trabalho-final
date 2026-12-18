@@ -39,6 +39,7 @@
     <string name="rateio_total_titulo">Total da noite</string>
     <plurals name="rateio_pessoas">
         <item quantity="one">%d pessoa na mesa</item>
+        <item quantity="many">%d pessoas na mesa</item>
         <item quantity="other">%d pessoas na mesa</item>
     </plurals>
     <string name="rateio_lista_titulo">Quanto cada um paga</string>

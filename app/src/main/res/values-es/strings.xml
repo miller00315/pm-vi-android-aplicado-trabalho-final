@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">Cuenta Compartida</string>
+    <string name="voltar">Volver</string>
+
+    <string name="menu_subtitulo">¿Brindaron juntos? Dividan justo.</string>
+    <string name="menu_cadastro">Registrar Personas</string>
+    <string name="menu_cadastro_descricao">Quién está en la mesa hoy</string>
+    <string name="menu_despesas">Agregar Gastos</string>
+    <string name="menu_despesas_descricao">Rondas, tapas y tragos</string>
+    <string name="menu_rateio">Dividir la Cuenta</string>
+    <string name="menu_rateio_descricao">Cuánto paga cada uno</string>
+
+    <string name="cadastro_titulo">¿Quién está en la mesa?</string>
+    <string name="cadastro_dica">Quienes vinieron otras noches aparecen como sugerencia.</string>
+    <string name="cadastro_nome">Nombre</string>
+    <string name="cadastro_botao">Registrar</string>
+    <string name="cadastro_lista_titulo">Personas en la cuenta</string>
+    <string name="cadastro_lista_vazia">Todavía no hay personas en esta cuenta.</string>
+    <string name="cadastro_sucesso">%1$s se sumó a la cuenta.</string>
+    <string name="cadastro_duplicado">%1$s ya está en la cuenta.</string>
+    <string name="cadastro_nome_vazio">Escribe un nombre.</string>
+
+    <string name="despesa_titulo">Nueva ronda</string>
+    <string name="despesa_valor">Importe</string>
+    <string name="despesa_compartilhada">Gasto Compartido</string>
+    <string name="despesa_compartilhada_dica">Se divide entre todos los de la mesa</string>
+    <string name="despesa_quem_paga">Quién Paga</string>
+    <string name="despesa_botao">Agregar Gasto</string>
+    <string name="despesa_lista_titulo">Gastos agregados</string>
+    <string name="despesa_lista_vazia">Todavía no hay gastos.</string>
+    <string name="despesa_item_compartilhada">Compartido</string>
+    <string name="despesa_item_especifica">Solo de %1$s</string>
+    <string name="despesa_remover">Quitar</string>
+    <string name="despesa_sucesso">Gasto agregado.</string>
+    <string name="despesa_valor_invalido">Escribe un importe mayor que cero.</string>
+    <string name="despesa_sem_pagante">Selecciona quién paga el gasto.</string>
+    <string name="despesa_sem_pessoas">Registra a las personas antes de agregar un gasto individual.</string>
+
+    <string name="rateio_total_titulo">Total de la noche</string>
+    <plurals name="rateio_pessoas">
+        <item quantity="one">%d persona en la mesa</item>
+        <item quantity="many">%d personas en la mesa</item>
+        <item quantity="other">%d personas en la mesa</item>
+    </plurals>
+    <string name="rateio_lista_titulo">Cuánto paga cada uno</string>
+    <string name="rateio_vazio">Registra personas para ver la división.</string>
+    <string name="rateio_novo">Nueva cuenta</string>
+    <string name="rateio_novo_titulo">¿Empezar una nueva cuenta?</string>
+    <string name="rateio_novo_mensagem">Se borrarán las personas y los gastos de la cuenta actual. Los nombres seguirán apareciendo como sugerencia al registrar personas.</string>
+    <string name="confirmar">Confirmar</string>
+    <string name="cancelar">Cancelar</string>
+</resources>

@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.miller.rateioconta.R
 import com.miller.rateioconta.ui.TestTags
 import com.miller.rateioconta.ui.TextoMensagem
+import com.miller.rateioconta.ui.formatarNumero
 import com.miller.rateioconta.ui.componentes.Avatar
 import com.miller.rateioconta.ui.componentes.BotaoFesta
 import com.miller.rateioconta.ui.componentes.CartaoFesta
@@ -89,7 +90,7 @@ private fun CadastroContent(
         item {
             TituloSecao(
                 titulo = stringResource(R.string.cadastro_lista_titulo),
-                selo = state.pessoas.size.takeIf { it > 0 }?.toString()
+                selo = if (state.pessoas.isEmpty()) null else formatarNumero(state.pessoas.size)
             )
         }
         if (state.pessoas.isEmpty()) {

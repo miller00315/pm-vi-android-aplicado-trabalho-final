@@ -24,6 +24,7 @@ import androidx.test.runner.lifecycle.ActivityLifecycleCallback
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import com.miller.rateioconta.data.RateioRepository
+import com.miller.rateioconta.domain.Moeda
 import com.miller.rateioconta.ui.TestTags
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -126,16 +127,16 @@ class MainActivityCicloDeVidaTest {
         repository.cadastrarPessoa("Diana Rocha")
         val cenario = abrirApp()
         abrir(TestTags.MENU_RATEIO)
-        esperar(item("Diana Rocha", "R$ 0,00"))
+        esperar(item("Diana Rocha", reais(0)))
 
         cenario.moveToState(Lifecycle.State.CREATED)
         repository.adicionarDespesa(3000, compartilhada = true, pessoa = null)
         repository.cadastrarPessoa("Eduardo Melo")
         cenario.moveToState(Lifecycle.State.RESUMED)
 
-        esperar(item("Diana Rocha", "R$ 15,00"))
-        esperar(item("Eduardo Melo", "R$ 15,00"))
-        compose.onNodeWithTag(TestTags.TOTAL_RATEIO).assertTextContains("R$ 30,00")
+        esperar(item("Diana Rocha", reais(1500)))
+        esperar(item("Eduardo Melo", reais(1500)))
+        compose.onNodeWithTag(TestTags.TOTAL_RATEIO).assertTextContains(reais(3000))
     }
 
     @Test
@@ -157,7 +158,7 @@ class MainActivityCicloDeVidaTest {
 
         abrirApp()
         abrir(TestTags.MENU_RATEIO)
-        esperar(item("Fernanda Alves", "R$ 25,00"))
+        esperar(item("Fernanda Alves", reais(2500)))
     }
 
     @Test
@@ -206,6 +207,10 @@ class MainActivityCicloDeVidaTest {
         partes.map { hasText(it) }.reduce { acumulado, proximo -> acumulado and proximo }
 
     private fun texto(id: Int, vararg args: Any): String = context.getString(id, *args)
+
+    /** Valor formatado como a tela mostra, no idioma e país em uso no aparelho. */
+    private fun reais(centavos: Long): String =
+        Moeda.formatar(centavos, context.resources.configuration.locales[0])
 
     private companion object {
         const val TIMEOUT = 5_000L

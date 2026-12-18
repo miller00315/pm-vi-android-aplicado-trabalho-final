@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Locale
 
 data class DespesaUiState(
     val valor: String = "",
@@ -23,11 +24,15 @@ data class DespesaUiState(
     val quemPaga: String? = null,
     val despesas: List<Despesa> = emptyList(),
     val mensagem: Mensagem? = null
-)
+) {
+    /** Soma de todas as despesas lançadas, em centavos. */
+    val totalCentavos: Long get() = despesas.sumOf { it.valorCentavos }
+}
 
 class DespesaViewModel(
     private val repository: RateioRepository,
-    private val io: CoroutineDispatcher = Dispatchers.IO
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val localidade: () -> Locale = { Locale.getDefault() }
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DespesaUiState())
@@ -56,7 +61,7 @@ class DespesaViewModel(
 
     fun adicionar() {
         val state = _uiState.value
-        val centavos = Moeda.paraCentavos(state.valor)
+        val centavos = Moeda.paraCentavos(state.valor, localidade())
         val erro = when {
             centavos == null || centavos <= 0 -> R.string.despesa_valor_invalido
             !state.compartilhada && state.pessoas.isEmpty() -> R.string.despesa_sem_pessoas

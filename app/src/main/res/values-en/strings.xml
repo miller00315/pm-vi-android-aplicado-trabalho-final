@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">Split the Tab</string>
+    <string name="voltar">Back</string>
+
+    <string name="menu_subtitulo">Toasted together? Split it fair.</string>
+    <string name="menu_cadastro">Add People</string>
+    <string name="menu_cadastro_descricao">Who\'s at the table tonight</string>
+    <string name="menu_despesas">Add Expenses</string>
+    <string name="menu_despesas_descricao">Rounds, snacks and drinks</string>
+    <string name="menu_rateio">Split the Bill</string>
+    <string name="menu_rateio_descricao">How much each person pays</string>
+
+    <string name="cadastro_titulo">Who\'s at the table?</string>
+    <string name="cadastro_dica">People from previous nights show up as suggestions.</string>
+    <string name="cadastro_nome">Name</string>
+    <string name="cadastro_botao">Add</string>
+    <string name="cadastro_lista_titulo">People in the split</string>
+    <string name="cadastro_lista_vazia">No one has been added to this split yet.</string>
+    <string name="cadastro_sucesso">%1$s was added to the split.</string>
+    <string name="cadastro_duplicado">%1$s is already in the split.</string>
+    <string name="cadastro_nome_vazio">Enter a name.</string>
+
+    <string name="despesa_titulo">New round</string>
+    <string name="despesa_valor">Amount</string>
+    <string name="despesa_compartilhada">Shared Expense</string>
+    <string name="despesa_compartilhada_dica">Split among everyone at the table</string>
+    <string name="despesa_quem_paga">Who Pays</string>
+    <string name="despesa_botao">Add Expense</string>
+    <string name="despesa_lista_titulo">Expenses added</string>
+    <string name="despesa_lista_vazia">No expenses added yet.</string>
+    <string name="despesa_item_compartilhada">Shared</string>
+    <string name="despesa_item_especifica">Only %1$s</string>
+    <string name="despesa_remover">Remove</string>
+    <string name="despesa_sucesso">Expense added.</string>
+    <string name="despesa_valor_invalido">Enter an amount greater than zero.</string>
+    <string name="despesa_sem_pagante">Select who pays for this expense.</string>
+    <string name="despesa_sem_pessoas">Add people before entering an individual expense.</string>
+
+    <string name="rateio_total_titulo">Tonight\'s total</string>
+    <plurals name="rateio_pessoas">
+        <item quantity="one">%d person at the table</item>
+        <item quantity="other">%d people at the table</item>
+    </plurals>
+    <string name="rateio_lista_titulo">What each person pays</string>
+    <string name="rateio_vazio">Add people to see the split.</string>
+    <string name="rateio_novo">New split</string>
+    <string name="rateio_novo_titulo">Start a new split?</string>
+    <string name="rateio_novo_mensagem">The people and expenses in the current split will be deleted. Names will still be suggested when adding people.</string>
+    <string name="confirmar">Confirm</string>
+    <string name="cancelar">Cancel</string>
+</resources>

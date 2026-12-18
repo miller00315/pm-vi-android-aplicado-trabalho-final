@@ -45,6 +45,8 @@ import com.miller.rateioconta.domain.Moeda
 import com.miller.rateioconta.model.Despesa
 import com.miller.rateioconta.ui.TestTags
 import com.miller.rateioconta.ui.TextoMensagem
+import com.miller.rateioconta.ui.formatarMoeda
+import com.miller.rateioconta.ui.localidadeAtual
 import com.miller.rateioconta.ui.componentes.BotaoFesta
 import com.miller.rateioconta.ui.componentes.CartaoFesta
 import com.miller.rateioconta.ui.componentes.EstadoVazio
@@ -59,6 +61,9 @@ import com.miller.rateioconta.ui.theme.NeonVerde
 fun DespesaScreen(viewModel: DespesaViewModel, modifier: Modifier = Modifier) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.carregar() }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val localidade = localidadeAtual()
+    val simbolo = Moeda.simbolo(localidade)
+    val simboloAntes = Moeda.simboloAntesDoValor(localidade)
 
     LazyColumn(
         modifier = modifier
@@ -74,7 +79,8 @@ fun DespesaScreen(viewModel: DespesaViewModel, modifier: Modifier = Modifier) {
                     value = state.valor,
                     onValueChange = viewModel::alterarValor,
                     label = { Text(stringResource(R.string.despesa_valor)) },
-                    prefix = { Text("R$ ") },
+                    prefix = if (simboloAntes) { { Text("$simbolo ") } } else null,
+                    suffix = if (simboloAntes) null else { { Text(" $simbolo") } },
                     singleLine = true,
                     shape = MaterialTheme.shapes.medium,
                     textStyle = MaterialTheme.typography.headlineSmall,
@@ -101,9 +107,7 @@ fun DespesaScreen(viewModel: DespesaViewModel, modifier: Modifier = Modifier) {
         item {
             TituloSecao(
                 titulo = stringResource(R.string.despesa_lista_titulo),
-                selo = state.despesas
-                    .takeIf { it.isNotEmpty() }
-                    ?.let { despesas -> Moeda.formatar(despesas.sumOf { it.valorCentavos }) }
+                selo = if (state.despesas.isEmpty()) null else formatarMoeda(state.totalCentavos)
             )
         }
         if (state.despesas.isEmpty()) {
@@ -160,7 +164,7 @@ private fun ItemDespesa(despesa: Despesa, onRemover: () -> Unit) {
                 IconeRedondo(R.drawable.ic_drink, NeonRosa)
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(Moeda.formatar(despesa.valorCentavos), style = MaterialTheme.typography.titleMedium)
+                Text(formatarMoeda(despesa.valorCentavos), style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = if (despesa.compartilhada) {
                         stringResource(R.string.despesa_item_compartilhada)

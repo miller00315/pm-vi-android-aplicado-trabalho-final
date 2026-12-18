@@ -22,7 +22,7 @@ class RateioRepositoryTest {
     @Before
     fun setUp() {
         helper = RateioDatabaseHelper(context, nome = null)
-        repository = RateioRepository(helper)
+        repository = RateioRepositorySQLite(helper)
     }
 
     @After
@@ -150,13 +150,13 @@ class RateioRepositoryTest {
         context.deleteDatabase(nomeArquivo)
         try {
             RateioDatabaseHelper(context, nomeArquivo).use { arquivo ->
-                val repo = RateioRepository(arquivo)
+                val repo = RateioRepositorySQLite(arquivo)
                 repo.cadastrarPessoa("Maria da Silva")
                 repo.adicionarDespesa(1500, compartilhada = true, pessoa = null)
             }
 
             RateioDatabaseHelper(context, nomeArquivo).use { reaberto ->
-                val repo = RateioRepository(reaberto)
+                val repo = RateioRepositorySQLite(reaberto)
                 assertEquals(listOf("Maria da Silva"), repo.listarPessoasParaRatear())
                 assertEquals(listOf(1500L), repo.listarDespesas().map { it.valorCentavos })
             }

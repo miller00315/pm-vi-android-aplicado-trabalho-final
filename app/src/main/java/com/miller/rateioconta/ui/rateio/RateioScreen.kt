@@ -35,9 +35,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.miller.rateioconta.R
-import com.miller.rateioconta.domain.Moeda
 import com.miller.rateioconta.model.ValorPorPessoa
 import com.miller.rateioconta.ui.TestTags
+import com.miller.rateioconta.ui.formatarMoeda
 import com.miller.rateioconta.ui.componentes.Avatar
 import com.miller.rateioconta.ui.componentes.CartaoFesta
 import com.miller.rateioconta.ui.componentes.EstadoVazio
@@ -73,7 +73,7 @@ fun RateioScreen(viewModel: RateioViewModel, modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.labelLarge
                 )
                 TextoNeon(
-                    texto = Moeda.formatar(state.totalCentavos),
+                    texto = formatarMoeda(state.totalCentavos),
                     style = MaterialTheme.typography.displaySmall,
                     modifier = Modifier.testTag(TestTags.TOTAL_RATEIO)
                 )
@@ -147,7 +147,7 @@ private fun ItemRateio(item: ValorPorPessoa) {
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = Moeda.formatar(item.valorCentavos),
+                text = formatarMoeda(item.valorCentavos),
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.titleLarge
             )

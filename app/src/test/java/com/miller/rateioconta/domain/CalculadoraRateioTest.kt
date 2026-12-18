@@ -5,6 +5,7 @@ import com.miller.rateioconta.model.ValorPorPessoa
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.random.Random
 
 class CalculadoraRateioTest {
 
@@ -79,5 +80,34 @@ class CalculadoraRateioTest {
         val resultado = CalculadoraRateio.calcular(listOf("Maria"), listOf(especifica(700, "maria")))
 
         assertEquals(700L, resultado.single().valorCentavos)
+    }
+
+    @Test
+    fun centavoQueSobra_vaiParaAsPrimeirasPessoas() {
+        val resultado = CalculadoraRateio.calcular(listOf("A", "B", "C"), listOf(compartilhada(2)))
+
+        assertEquals(listOf(1L, 1L, 0L), resultado.map { it.valorCentavos })
+    }
+
+    @Test
+    fun milContasAleatorias_somaSempreIgualAoTotalSemPerderCentavos() {
+        val sorteio = Random(20261218)
+        repeat(1000) {
+            val pessoas = List(sorteio.nextInt(1, 12)) { "Pessoa $it" }
+            val despesas = List(sorteio.nextInt(0, 15)) {
+                val valor = sorteio.nextLong(1, 500_000)
+                if (sorteio.nextBoolean()) compartilhada(valor) else especifica(valor, pessoas.random(sorteio))
+            }
+
+            val resultado = CalculadoraRateio.calcular(pessoas, despesas)
+
+            assertEquals(despesas.sumOf { it.valorCentavos }, resultado.sumOf { it.valorCentavos })
+            val partesCompartilhadas = resultado.map { pessoa ->
+                pessoa.valorCentavos - despesas
+                    .filter { !it.compartilhada && it.pessoa == pessoa.nome }
+                    .sumOf { it.valorCentavos }
+            }
+            assertTrue(partesCompartilhadas.max() - partesCompartilhadas.min() <= 1)
+        }
     }
 }
